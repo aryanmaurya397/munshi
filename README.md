@@ -18,6 +18,7 @@ A prototype for EnCode (Udgam '27, IIT Guwahati), problem "Spend It Right".
 |---|---|
 | Typical guess is off by | 1.87 times (recent average 2.44, middle recent post 1.95) |
 | Real views inside the 80% range | 78% |
+| Same 300 posts guessed by Gemini 3.5 Flash-Lite and 3.5 Flash | Off by 1.95 and 2.06 times, ours 1.78. Their 80% ranges held 43% and 64% of results, ours 78% |
 | Plan against most-followed creators, same budget | 3.08 times the views (2.17 to 5.26 across five price settings) |
 | Plan against a simple recent-average planner | 1.03 times the views |
 
@@ -25,7 +26,7 @@ A prototype for EnCode (Udgam '27, IIT Guwahati), problem "Spend It Right".
 - Prices are simulated.
 - View counts were recorded once, in late 2019, so older posts include some later views. A strict model without them is off by 2.50 times. Its plans get 2.66 times the views of the most-followed creators, but 0.88 times those of the recent-average planner, which does use the later counts.
 - The topic forecast did not beat "no change" in the final test.
-- The comparison with a language model's guess is not done yet.
+- The language model comparison uses 300 posts and two free Gemini models. Larger models did not answer in time.
 - Results are for ordinary posts, not paid ones. There is no data on viewers' country or age.
 
 ## Run it
@@ -47,6 +48,7 @@ $python -m pipeline.download
 $python -m pipeline.sample posts && $python -m pipeline.sample weekly
 $python -m pipeline.features && $python -m pipeline.train
 $python -m pipeline.export && $python -m pipeline.evaluate
+$python -m pipeline.llm_guess      # optional, needs GEMINI_API_KEY in the environment
 ```
 
 ## Data

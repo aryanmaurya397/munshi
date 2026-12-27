@@ -12,7 +12,7 @@ GOAL = "Launching a sunscreen for college students, ₹10 lakh"
 
 
 @pytest.mark.parametrize("text,want", [("₹10 lakh", 1_000_000), ("10L", 1_000_000), ("1.5 crore", 15_000_000), ("Rs. 6,00,000", 600_000),
-                                       ("500k", 500_000), ("budget 750000", 750_000), ("5 creators", None), ("why not B-600?", None), ("₹50", None)])
+                                       ("500k", 500_000), ("around ten lakhs to play with", 1_000_000), ("twenty five lakh", 2_500_000), ("one crore", 10_000_000), ("budget 750000", 750_000), ("5 creators", None), ("why not B-600?", None), ("₹50", None)])
 def test_money(text, want):
     assert (B.money(text) or [None])[0] == want
 
@@ -112,3 +112,37 @@ def test_home_choices_are_checked():
     ask = lambda s: C.post("/api/plan", json={"text": "sunscreen ₹10 lakh", "quick": True, "set": s}).status_code
     assert ask({"budget": 5}) == 422 and ask({"goal": "fame"}) == 422 and ask({"max_creators": 9}) == 200
     assert C.get("/api/home").json()["creators"] == len(index.CREATORS)
+
+
+def test_a_busy_model_hands_over_to_the_next(monkeypatch):
+    tried = []
+    def fake(prompt, key, model="", wait=0):
+        tried.append(model)
+        if len(tried) == 1:
+            raise TimeoutError
+        return '{"ok": true}'
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(llm, "_gemini", fake)
+    assert llm.ask("a prompt nobody else uses") == {"ok": True} and tried == llm.GEMINI[:2]
+
+
+def test_numbers_stay_with_their_meaning(monkeypatch):
+    before = "Their pets posts get about 30% fewer views than their usual posts. I am less sure here: I have only seen 4 of their posts on this."
+    rows = [{"reason": before}]
+    monkeypatch.setattr(memo, "ask", lambda p: {"p0": "I have seen {p0.v2} on this. Expect about {p0.v1} than usual."})
+    assert memo.reworded(rows, None) and rows[0]["reason"] == "I have seen 4 of their posts on this. Expect about 30% fewer views than usual."
+    # Every number the templates can produce beside views or posts is locked with its words.
+    assert memo.LOCKED.findall(before) == ["30% fewer views", "4 of their posts"]
+
+
+def test_every_topic_chip_works_without_a_model():
+    for key, name in index.NAMES.items():
+        r = C.post("/api/plan", json={"text": name, "quick": True, "set": {"budget": 1_000_000, "product": name}}).json()
+        assert key in r["memo"]["brief"]["topics"], name
+
+
+def test_preview_and_plan_use_the_same_topics(monkeypatch):
+    monkeypatch.setattr(B, "ask", lambda p: {"topics": ["study"], "product": "", "audience": ""})
+    topics = lambda product, quick: C.post("/api/plan", json={"text": "x", "quick": quick, "set": {"budget": 1_000_000, "product": product, "audience": "hostel girls"}}).json()["memo"]["brief"]["topics"]
+    assert topics("sunscreen", True) == topics("sunscreen", False) == ["skincare", "makeup", "haircare"]
+    assert topics("zzz", True) == topics("zzz", False) and "study" in topics("zzz", True)

@@ -122,6 +122,7 @@ export function Proof() {
   const [r, bad] = useLoad('results')
   if (!r) return <main className="page"><h1>How good are my guesses?</h1><Wait bad={bad} /></main>
   const m = r.later_posts.models, n = (x) => x.toLocaleString('en-IN'), pc = (x) => `${Math.round(100 * x)}%`
+  const llm = Object.entries(r.llm_baseline?.models || {}).filter(([, x]) => x.answered >= 200)
   const who = [['Munshi', 'full'], ['Munshi, without past post views', 'strict'], ["Creator's recent average", 'recent average'], ["Creator's middle recent post", 'recent median']]
   const worst = Math.max(...who.map(([, k]) => m[k].typical_times_off)) - 1
   const sc = Object.entries(r.plan.scenarios), hi = Math.max(1.2, ...sc.map(([, s]) => s.ci[1])) * 1.05, lo = Math.min(.8, ...sc.map(([, s]) => s.ci[0])) * .95, px = (v) => `${(100 * (v - lo)) / (hi - lo)}%`
@@ -137,6 +138,10 @@ export function Proof() {
           <tr key={k}><th>{t}</th><td><span className={`b ${k === 'full' ? 'us' : ''}`} style={{ width: `${(70 * (m[k].typical_times_off - 1)) / worst}%` }} /><strong>{m[k].typical_times_off.toFixed(2)}</strong></td></tr>))}</tbody></table>
         <p className="small">View counts were recorded once, in late 2019, so views of older posts include some that came later. The second row is the model without them.</p>
       </section>
+      {llm.length > 0 && <section className="proof"><h2>Could an AI chatbot guess just as well?</h2>
+        <p>I gave the same posts to Google's Gemini, with rounded numbers and no names.</p>
+        {llm.map(([m, x]) => <p key={m}><strong>{m}</strong>, {x.answered} posts: its typical guess was {x.llm.typical_times_off.toFixed(2)} times off, mine {x.ours.typical_times_off.toFixed(2)}. Mine was closer on {pc(x.we_were_closer)} of them{x.error_saved_ci_log[0] > 0 ? '' : ', which is too close to call'}. {pc(x.llm.coverage)} of real results landed in its 80% range, and {pc(x.ours.coverage)} in mine.</p>)}
+      </section>}
 
       <section className="proof"><h2>Do real results land in my range?</h2><p>My range should hold 80% of posts. Over all test posts it held <strong>{pc(m.full.coverage)}</strong>. The line marks 80%.</p>
         <table className="bars"><thead className="sr"><tr><th>Creator size</th><th>Share inside the range</th></tr></thead><tbody>{['10k-50k', '50k-250k', '250k-1M', '1M+'].map((g) => r.later_posts.groups.size.find((x) => x.group === g)).filter(Boolean).map((g) => (

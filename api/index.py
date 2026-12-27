@@ -66,7 +66,12 @@ class Approved(BaseModel):
 
 @app.post("/api/plan")
 def plan(g: Goal):
-    b, missing = parse(g.text, NAMES, model=not g.quick)
+    s = g.changes()
+    if s.get("product") and s.get("budget"):
+        # Home page: topics come from the product alone, the same way for the preview and the written plan.
+        b, missing = parse(f"{s['product']}, ₹{s['budget']}", NAMES, model="if needed")
+    else:
+        b, missing = parse(g.text, NAMES, model=not g.quick)
     if missing:
         return {"ask": missing}
     if g.set:

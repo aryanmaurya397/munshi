@@ -727,5 +727,62 @@
    "check": 0.047669139630162775,
    "hold": 0.008360093012955375
   }
+ },
+ "llm_baseline": {
+  "asked": 300,
+  "models": {
+   "gemini-3.5-flash-lite": {
+    "answered": 300,
+    "llm": {
+     "typical_times_off": 1.95,
+     "mae_log": 0.924,
+     "coverage": 0.427
+    },
+    "ours": {
+     "typical_times_off": 1.78,
+     "mae_log": 0.844,
+     "coverage": 0.783
+    },
+    "recent average": {
+     "typical_times_off": 2.45,
+     "mae_log": 1.264
+    },
+    "recent median": {
+     "typical_times_off": 1.9,
+     "mae_log": 0.881
+    },
+    "we_were_closer": 0.58,
+    "error_saved_ci_log": [
+     0.022,
+     0.1397
+    ]
+   },
+   "gemini-3.5-flash": {
+    "answered": 300,
+    "llm": {
+     "typical_times_off": 2.06,
+     "mae_log": 0.956,
+     "coverage": 0.643
+    },
+    "ours": {
+     "typical_times_off": 1.78,
+     "mae_log": 0.844,
+     "coverage": 0.783
+    },
+    "recent average": {
+     "typical_times_off": 2.45,
+     "mae_log": 1.264
+    },
+    "recent median": {
+     "typical_times_off": 1.9,
+     "mae_log": 0.881
+    },
+    "we_were_closer": 0.623,
+    "error_saved_ci_log": [
+     0.0535,
+     0.1723
+    ]
+   }
+  }
  }
 }

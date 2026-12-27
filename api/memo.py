@@ -65,6 +65,10 @@ def reason(p, trend, names):
     return " ".join(out)
 
 
+# A number is locked together with the words that give it meaning, so a model cannot swap two of them.
+LOCKED = re.compile(r"\d[\d,.]*%? (?:more|fewer) views|\d+ of their posts|\d[\d,.]*\d%?|\d%?")
+
+
 def reworded(rows, brief):
     """Ask the model to smooth the wording. Any line that fails the number guard keeps its template."""
     if not rows:
@@ -77,9 +81,11 @@ def reworded(rows, brief):
             n += 1
             facts[f"{key}.v{n}"] = m.group(0)
             return "{" + f"{key}.v{n}" + "}"
-        given.append({"id": key, "text": re.sub(r"\d[\d,.]*\d%?|\d%?", slot, r["reason"])})
+        given.append({"id": key, "means": {}, "text": LOCKED.sub(slot, r["reason"])})
+    for g in given:
+        g["means"] = {k: v for k, v in facts.items() if k.startswith(g["id"] + ".")}
     got = ask("Rewrite each reason so it reads like a calm, plain-spoken colleague advising a marketing manager. At most two short sentences each. "
-              "Keep every {slot} exactly as written, use no other numbers or number words, add no new facts, never call a creator fake or dishonest. "
+              "Keep every {slot} exactly as written; \"means\" shows the words that will replace it, so do not repeat them. Use no other numbers or number words, add no new facts, never call a creator fake or dishonest. "
               'Reply with JSON only: {"p0": "text", ...}\n' + json.dumps(given))
     if not got:
         return False
