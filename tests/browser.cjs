@@ -48,7 +48,7 @@ async function session(b, name, viewport) {
   await p.locator('#Budget').focus(); for (let i = 0; i < 6; i++) await p.keyboard.press('ArrowRight'); await p.waitForFunction(() => /of your ₹(?!6 lakh)/.test(document.querySelector('h1').textContent))
   await p.click('.seg >> text=Any'); await p.waitForFunction(() => document.querySelector('.seg [aria-pressed=true]') && [...document.querySelectorAll('.seg button')].find((b) => b.textContent === 'Any').ariaPressed === 'true')
   await p.click('.adjust >> text=Most likes'); await p.waitForTimeout(400); assert(await p.isVisible('.rules'))
-  await p.keyboard.press('Escape'); await p.waitForSelector('.sheet', { state: 'detached' }); assert(/most likes/.test(await p.textContent('.for')))
+  await p.keyboard.press('Escape'); await p.waitForSelector('.sheet', { state: 'detached' }); await p.waitForFunction(() => /most likes/.test(document.querySelector('.for').textContent))
   // save, share, download, history
   await act('save'); await p.waitForSelector('text=Saved on this device'); await act('copy a link'); await p.waitForSelector('text=Link copied')
   const link = await p.evaluate(() => navigator.clipboard.readText())
