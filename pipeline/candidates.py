@@ -26,7 +26,7 @@ def build(version="full", level=1.0, slope=0.75):
         lo, mid, hi = np.expm1(predict(pickle.load(f), df))
     df = df.with_columns(pl.Series("low", lo).clip(1), pl.Series("mid", mid).clip(1), pl.Series("high", hi).clip(1))
     verdict, _ = audit.judge(audit.signals(weekly, base))
-    df = df.join(verdict, on="channel")       # creators without enough weekly history cannot be audited
+    df = df.join(verdict, on="channel").sort("channel", "topic")       # creators without enough weekly history cannot be audited
     trend, trend_score = trends.run(posts, weekly)
     return reprice(df, level, slope), trend, trend_score, posts
 

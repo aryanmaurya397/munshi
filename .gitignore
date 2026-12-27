@@ -11,3 +11,4 @@ __pycache__/
 video/models/
 video/out/
 video/node_modules
+report/report.html

@@ -30,7 +30,8 @@ def signals(weekly, base, snap=TODAY):
     g = g.filter(pl.col("weeks") >= 12).with_columns((pl.col("lv") - (pl.col("subs_now") + 1).log()).alias("views_per_sub"))
     g = g.join(base.select("channel", "past_like_rate"), on="channel")
     lr = (pl.col("past_like_rate") + 1e-4).log()
-    return g.with_columns(((lr - lr.median()) / lr.std()).alias("like_rate_z"))
+    # A fixed order: the forest draws random rows, so order decides who gets flagged.
+    return g.with_columns(((lr - lr.median()) / lr.std()).alias("like_rate_z")).sort("channel")
 
 
 def judge(s, forest=None):

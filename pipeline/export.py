@@ -23,7 +23,7 @@ def main():
     df = df.filter(pl.col("channel").is_in(ids.tolist()))
     cs = sorted(creators(df, codes), key=lambda c: c["code"])
     growth = {r["topic"]: {"growth": round(r["growth"], 3), "recent": round(r["g8"], 3), "creators": r["panel"]} for r in trend.iter_rows(named=True)}
-    after = posts.filter((pl.col("day") >= TODAY) & (pl.col("day") < END) & pl.col("channel").is_in(ids.tolist())).sort("day")
+    after = posts.filter((pl.col("day") >= TODAY) & (pl.col("day") < END) & pl.col("channel").is_in(ids.tolist())).sort("day", "post")
     reveal = {}
     for (ch, t), g in after.group_by(["channel", "topic"], maintain_order=True):
         if t != "none":

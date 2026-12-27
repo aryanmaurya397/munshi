@@ -502,46 +502,46 @@
     "briefs": 135,
     "typical_views_vs_most_followed": 3.16,
     "ci": [
-     2.74,
-     4.31
+     2.78,
+     4.26
     ],
-    "wins": 0.985,
+    "wins": 0.993,
     "typical_views_vs_recent_average_planner": 1.03,
     "ci_recent_average": [
      1.01,
-     1.06
+     1.09
     ],
     "wins_recent_average": 0.615,
     "real_total_inside_plan_range": 0.837,
     "real_total_below_range": 0.081,
     "spent": 1100259,
-    "spent_most_followed": 1189962
+    "spent_most_followed": 1190000
    },
    "half price": {
     "briefs": 135,
-    "typical_views_vs_most_followed": 2.32,
+    "typical_views_vs_most_followed": 2.5,
     "ci": [
      1.89,
-     3.29
+     3.38
     ],
-    "wins": 0.97,
+    "wins": 0.978,
     "typical_views_vs_recent_average_planner": 1.03,
     "ci_recent_average": [
      1.01,
      1.06
     ],
-    "wins_recent_average": 0.652,
+    "wins_recent_average": 0.644,
     "real_total_inside_plan_range": 0.837,
     "real_total_below_range": 0.096,
     "spent": 912629,
-    "spent_most_followed": 1057814
+    "spent_most_followed": 1058592
    },
    "double price": {
     "briefs": 135,
     "typical_views_vs_most_followed": 4.97,
     "ci": [
-     4.07,
-     6.61
+     4.08,
+     6.29
     ],
     "wins": 0.985,
     "typical_views_vs_recent_average_planner": 1.02,
@@ -553,14 +553,14 @@
     "real_total_inside_plan_range": 0.8,
     "real_total_below_range": 0.081,
     "spent": 1197851,
-    "spent_most_followed": 1245592
+    "spent_most_followed": 1245666
    },
    "big creators cheaper": {
     "briefs": 135,
     "typical_views_vs_most_followed": 2.17,
     "ci": [
      1.82,
-     2.9
+     2.97
     ],
     "wins": 0.963,
     "typical_views_vs_recent_average_planner": 1.02,
@@ -572,16 +572,16 @@
     "real_total_inside_plan_range": 0.844,
     "real_total_below_range": 0.096,
     "spent": 935037,
-    "spent_most_followed": 1055000
+    "spent_most_followed": 1054925
    },
    "big creators dearer": {
     "briefs": 135,
-    "typical_views_vs_most_followed": 4.84,
+    "typical_views_vs_most_followed": 5.25,
     "ci": [
      3.98,
-     6.58
+     6.87
     ],
-    "wins": 0.993,
+    "wins": 1.0,
     "typical_views_vs_recent_average_planner": 1.04,
     "ci_recent_average": [
      1.01,
@@ -591,17 +591,17 @@
     "real_total_inside_plan_range": 0.837,
     "real_total_below_range": 0.067,
     "spent": 1145444,
-    "spent_most_followed": 1242333
+    "spent_most_followed": 1242370
    }
   },
   "strict": {
    "briefs": 135,
-   "typical_views_vs_most_followed": 2.66,
+   "typical_views_vs_most_followed": 2.67,
    "ci": [
     2.15,
-    3.55
+    3.3
    ],
-   "wins": 0.919,
+   "wins": 0.926,
    "typical_views_vs_recent_average_planner": 0.88,
    "ci_recent_average": [
     0.71,
@@ -611,7 +611,7 @@
    "real_total_inside_plan_range": 0.859,
    "real_total_below_range": 0.089,
    "spent": 1124481,
-   "spent_most_followed": 1190111
+   "spent_most_followed": 1190000
   }
  },
  "trend": {
@@ -623,7 +623,7 @@
   "earlier_checks": 5,
   "earlier_wins": 4,
   "earlier_mae": 0.04301258700990197,
-  "earlier_no_change": 0.04597640242058325
+  "earlier_no_change": 0.04597640242058324
  },
  "sample": {
   "creators": 20365,

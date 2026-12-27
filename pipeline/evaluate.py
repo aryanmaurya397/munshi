@@ -82,9 +82,9 @@ def most_followed(cs, brief):
 def plan_check(version="full", only=None):
     df, trend, trend_score, posts = build(version)
     real = posts.filter((pl.col("day") >= TODAY) & (pl.col("day") < END)).group_by("channel", "topic").agg(pl.col("views").mean().alias("real"))
-    pool = df.join(real, on=["channel", "topic"])      # only creators whose later posts on the topic we can see
+    pool = df.join(real, on=["channel", "topic"]).sort("channel", "topic")      # only creators whose later posts on the topic we can see
     truth = {(r[0], r[1]): r[2] for r in pool.select("channel", "topic", "real").iter_rows()}
-    topics = [r["topic"] for r in pool.group_by("topic").len().sort("len", descending=True).iter_rows(named=True) if r["len"] >= 20]
+    topics = [r["topic"] for r in pool.group_by("topic").len().sort(["len", "topic"], descending=[True, False]).iter_rows(named=True) if r["len"] >= 20]
     scen = {}
     for name, (lv, sl) in {"base prices": (1, .75), "half price": (.5, .75), "double price": (2, .75),
                            "big creators cheaper": (1, .6), "big creators dearer": (1, .9)}.items():

@@ -1,0 +1,13 @@
+/*
+!/api
+!/planner
+!/data
+!/web
+!/server.py
+!/requirements.txt
+!/vercel.json
+api/local.py
+web/node_modules
+web/dist
+**/__pycache__
+**/.env*
