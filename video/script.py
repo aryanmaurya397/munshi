@@ -1,0 +1,20 @@
+"""Narration. {shown in subtitle|spoken by the voice}. One entry per scene."""
+S = [
+("money", "A brand has {₹10 lakh|ten lahk rupees} to spend on creators. It has to pay them before anyone knows if the posts will work."),
+("problem", "So how does it choose? Usually, by follower count. But followers don't tell you who is still watching. A trend can fade before the post goes live. And some numbers are simply inflated."),
+("brief", "That is the {EnCode|En Code} challenge, from {Live2.ai|Live Two A I} and {IIT Guwahati|I I T Guwahati}. Take one plain sentence and a budget. Give back a plan: who to back, how much to spend, and what to expect. Then change that plan when the manager pushes back."),
+("score", "Judges give {40%|forty percent} to the experience, {40%|forty percent} to prediction and reasoning, and {20%|twenty percent} to engineering. So a great model with a poor interface is not enough. Neither is a chatbot with no trained model."),
+("data", "We started with the biggest risk, which is data. We need real posts with real results. The big Instagram set needs its author's approval. {YouTube's|YouTube's} live {API|A P I} lets us keep stats for only {30|thirty} days. {YouNiverse|You-niverse} is open: {73 million|seventy three million} videos, with weekly subscriber history."),
+("history", "That weekly history matters. It tells us how many subscribers a creator had on the day they posted, not today. Without it, our model would be peeking at the future."),
+("approach", "Then we compared three designs. Agents that chat with each other use up free limits, and are hard to repeat. Running the model on every request needs heavier hosting. So we predict offline, and plan live."),
+("agents", "Three specialists feed the plan. Influencer Intel is the model we train. It predicts low, likely and high views for each creator. Trend Scout forecasts which topics will grow. Campaign Auditor checks whether the numbers can be trusted."),
+("disagree", "Sometimes they disagree. A topic is rising, but this creator's subscribers jumped, and their views did not. Our rule is fixed. A trend never cancels a warning. Clear means we use the likely estimate. Check means one post only, planned on the low estimate. Hold means we leave them out, and say why."),
+("planner", "A small planner then decides who gets the money. The language model has two jobs: read the goal, and write the explanation. It never writes a number. It leaves a blank, and our code fills it in."),
+("memo", "The manager sees one page, not three reports. Who to back, what it costs, and the range to expect. Then what we gave up, and what could prove us wrong."),
+("push", "Now they push back. Why not this creator? We put that creator in, solve again, and show what it costs. Cut the budget to {₹6 lakh|six lahk}? The page rewrites itself, and marks what changed."),
+("time", "Here is our favourite part. In the demo, today is the first of July, {2019|twenty nineteen}. Approve the plan, jump ahead, and see the real views those creators got. Our misses are shown too."),
+("checks", "Four checks will tell us if it works. Test on later posts. Compare with the creator's own average, and with an {LLM's|L L M's} guess. See if our {80%|eighty percent} range really holds {80%|eighty percent} of results. And compare our picks with the most followed creators, on the same budget. If we fail one, we say so."),
+("limits", "There are limits, and we will state them openly. The data is from {2019|twenty nineteen}. Views were recorded once, months later. Prices are simulated. And we cannot tell which country the viewers are from."),
+("build", "The build order is simple. First, data and the model. Next, the agents and the planner. Then the page itself, and deployment. Last, the report and the video. Round one closes on {6 January|the sixth of January}."),
+("close", "We call it {Munshi|Moonshee}, after the clerk who keeps the books. The model is not trained yet, so now is the best time to disagree. What would you change?"),
+]

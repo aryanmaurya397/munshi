@@ -1,0 +1,731 @@
+{
+ "dataset": {
+  "name": "YouNiverse (CC BY 4.0)",
+  "planning_day": "2019-07-01",
+  "test_until": "2019-10-01"
+ },
+ "later_posts": {
+  "posts": 110967,
+  "creators": 15170,
+  "models": {
+   "strict": {
+    "width_times": 33.5,
+    "below": 0.138,
+    "above": 0.09,
+    "mae_log": 1.188,
+    "typical_times_off": 2.498,
+    "within_2x": 0.398,
+    "bias": -0.183,
+    "vs recent average": {
+     "error_cut": 0.0519,
+     "ci_log": [
+      0.0498,
+      0.0816
+     ]
+    },
+    "vs recent median": {
+     "error_cut": -0.255,
+     "ci_log": [
+      -0.2537,
+      -0.2299
+     ]
+    },
+    "coverage": 0.772,
+    "coverage_ci": [
+     0.7673,
+     0.7763
+    ]
+   },
+   "full": {
+    "width_times": 13.0,
+    "below": 0.132,
+    "above": 0.089,
+    "mae_log": 0.8835,
+    "typical_times_off": 1.874,
+    "within_2x": 0.539,
+    "bias": -0.027,
+    "vs recent average": {
+     "error_cut": 0.2949,
+     "ci_log": [
+      0.356,
+      0.3823
+     ]
+    },
+    "vs recent median": {
+     "error_cut": 0.0666,
+     "ci_log": [
+      0.0586,
+      0.0673
+     ]
+    },
+    "coverage": 0.7788,
+    "coverage_ci": [
+     0.7752,
+     0.7825
+    ]
+   },
+   "recent average": {
+    "mae_log": 1.253,
+    "typical_times_off": 2.442,
+    "within_2x": 0.409,
+    "bias": -0.837
+   },
+   "recent median": {
+    "mae_log": 0.9466,
+    "typical_times_off": 1.951,
+    "within_2x": 0.513,
+    "bias": -0.164
+   }
+  },
+  "groups": {
+   "size": [
+    {
+     "group": "10k-50k",
+     "posts": 57562,
+     "coverage": 0.78,
+     "mae_log": 0.878,
+     "mae_recent_average": 1.271,
+     "mae_recent_median": 0.949
+    },
+    {
+     "group": "1M+",
+     "posts": 5987,
+     "coverage": 0.764,
+     "mae_log": 0.923,
+     "mae_recent_average": 1.25,
+     "mae_recent_median": 0.98
+    },
+    {
+     "group": "250k-1M",
+     "posts": 13812,
+     "coverage": 0.779,
+     "mae_log": 0.893,
+     "mae_recent_average": 1.225,
+     "mae_recent_median": 0.942
+    },
+    {
+     "group": "50k-250k",
+     "posts": 33606,
+     "coverage": 0.779,
+     "mae_log": 0.882,
+     "mae_recent_average": 1.235,
+     "mae_recent_median": 0.939
+    }
+   ],
+   "history on topic": [
+    {
+     "group": "1-4 posts",
+     "posts": 7233,
+     "coverage": 0.771,
+     "mae_log": 0.884,
+     "mae_recent_average": 1.36,
+     "mae_recent_median": 1.011
+    },
+    {
+     "group": "5+ posts",
+     "posts": 97552,
+     "coverage": 0.782,
+     "mae_log": 0.879,
+     "mae_recent_average": 1.232,
+     "mae_recent_median": 0.934
+    },
+    {
+     "group": "none",
+     "posts": 6182,
+     "coverage": 0.744,
+     "mae_log": 0.961,
+     "mae_recent_average": 1.457,
+     "mae_recent_median": 1.077
+    }
+   ],
+   "topic": [
+    {
+     "group": "DIY and crafts",
+     "posts": 1810,
+     "coverage": 0.806,
+     "mae_log": 0.806,
+     "mae_recent_average": 1.244,
+     "mae_recent_median": 0.888
+    },
+    {
+     "group": "Minecraft and Roblox",
+     "posts": 2112,
+     "coverage": 0.752,
+     "mae_log": 0.959,
+     "mae_recent_average": 1.217,
+     "mae_recent_median": 1.013
+    },
+    {
+     "group": "baking and desserts",
+     "posts": 427,
+     "coverage": 0.775,
+     "mae_log": 0.871,
+     "mae_recent_average": 1.382,
+     "mae_recent_median": 0.971
+    },
+    {
+     "group": "battle royale games",
+     "posts": 1825,
+     "coverage": 0.743,
+     "mae_log": 0.912,
+     "mae_recent_average": 1.299,
+     "mae_recent_median": 1.008
+    },
+    {
+     "group": "books",
+     "posts": 212,
+     "coverage": 0.755,
+     "mae_log": 0.564,
+     "mae_recent_average": 0.792,
+     "mae_recent_median": 0.619
+    },
+    {
+     "group": "cameras and photography",
+     "posts": 848,
+     "coverage": 0.772,
+     "mae_log": 0.81,
+     "mae_recent_average": 1.191,
+     "mae_recent_median": 0.882
+    },
+    {
+     "group": "camping and outdoors",
+     "posts": 1213,
+     "coverage": 0.783,
+     "mae_log": 0.736,
+     "mae_recent_average": 1.15,
+     "mae_recent_median": 0.79
+    },
+    {
+     "group": "careers and business",
+     "posts": 238,
+     "coverage": 0.744,
+     "mae_log": 0.832,
+     "mae_recent_average": 1.123,
+     "mae_recent_median": 0.871
+    },
+    {
+     "group": "cars",
+     "posts": 1885,
+     "coverage": 0.769,
+     "mae_log": 0.897,
+     "mae_recent_average": 1.203,
+     "mae_recent_median": 0.964
+    },
+    {
+     "group": "coding and software",
+     "posts": 280,
+     "coverage": 0.789,
+     "mae_log": 0.755,
+     "mae_recent_average": 1.28,
+     "mae_recent_median": 0.817
+    },
+    {
+     "group": "coffee and drinks",
+     "posts": 472,
+     "coverage": 0.752,
+     "mae_log": 0.866,
+     "mae_recent_average": 1.364,
+     "mae_recent_median": 0.987
+    },
+    {
+     "group": "cooking and recipes",
+     "posts": 1420,
+     "coverage": 0.8,
+     "mae_log": 0.78,
+     "mae_recent_average": 1.186,
+     "mae_recent_median": 0.844
+    },
+    {
+     "group": "family and parenting",
+     "posts": 1325,
+     "coverage": 0.762,
+     "mae_log": 0.901,
+     "mae_recent_average": 1.246,
+     "mae_recent_median": 0.943
+    },
+    {
+     "group": "fashion",
+     "posts": 1106,
+     "coverage": 0.77,
+     "mae_log": 0.772,
+     "mae_recent_average": 1.078,
+     "mae_recent_median": 0.827
+    },
+    {
+     "group": "films and TV",
+     "posts": 2349,
+     "coverage": 0.791,
+     "mae_log": 0.992,
+     "mae_recent_average": 1.462,
+     "mae_recent_median": 1.078
+    },
+    {
+     "group": "gardening",
+     "posts": 692,
+     "coverage": 0.767,
+     "mae_log": 0.823,
+     "mae_recent_average": 1.135,
+     "mae_recent_median": 0.889
+    },
+    {
+     "group": "gym and strength",
+     "posts": 824,
+     "coverage": 0.769,
+     "mae_log": 0.757,
+     "mae_recent_average": 1.102,
+     "mae_recent_median": 0.812
+    },
+    {
+     "group": "hair care",
+     "posts": 697,
+     "coverage": 0.745,
+     "mae_log": 0.779,
+     "mae_recent_average": 1.234,
+     "mae_recent_median": 0.875
+    },
+    {
+     "group": "headphones and audio",
+     "posts": 279,
+     "coverage": 0.789,
+     "mae_log": 0.939,
+     "mae_recent_average": 1.429,
+     "mae_recent_median": 1.06
+    },
+    {
+     "group": "home and decor",
+     "posts": 568,
+     "coverage": 0.764,
+     "mae_log": 0.748,
+     "mae_recent_average": 0.963,
+     "mae_recent_median": 0.772
+    },
+    {
+     "group": "jewellery and watches",
+     "posts": 151,
+     "coverage": 0.788,
+     "mae_log": 0.81,
+     "mae_recent_average": 1.124,
+     "mae_recent_median": 0.855
+    },
+    {
+     "group": "language learning",
+     "posts": 145,
+     "coverage": 0.793,
+     "mae_log": 0.791,
+     "mae_recent_average": 1.067,
+     "mae_recent_median": 0.874
+    },
+    {
+     "group": "laptops and PCs",
+     "posts": 243,
+     "coverage": 0.761,
+     "mae_log": 0.983,
+     "mae_recent_average": 1.34,
+     "mae_recent_median": 1.034
+    },
+    {
+     "group": "learning music",
+     "posts": 1657,
+     "coverage": 0.772,
+     "mae_log": 0.778,
+     "mae_recent_average": 1.106,
+     "mae_recent_median": 0.861
+    },
+    {
+     "group": "makeup",
+     "posts": 1296,
+     "coverage": 0.793,
+     "mae_log": 0.659,
+     "mae_recent_average": 1.014,
+     "mae_recent_median": 0.727
+    },
+    {
+     "group": "mobile games",
+     "posts": 819,
+     "coverage": 0.759,
+     "mae_log": 0.963,
+     "mae_recent_average": 1.292,
+     "mae_recent_median": 1.01
+    },
+    {
+     "group": "motorbikes",
+     "posts": 375,
+     "coverage": 0.789,
+     "mae_log": 0.86,
+     "mae_recent_average": 1.116,
+     "mae_recent_median": 0.894
+    },
+    {
+     "group": "nails",
+     "posts": 219,
+     "coverage": 0.763,
+     "mae_log": 0.74,
+     "mae_recent_average": 0.933,
+     "mae_recent_median": 0.793
+    },
+    {
+     "group": "nutrition and diet",
+     "posts": 604,
+     "coverage": 0.78,
+     "mae_log": 0.62,
+     "mae_recent_average": 0.817,
+     "mae_recent_median": 0.644
+    },
+    {
+     "group": "other topics",
+     "posts": 71055,
+     "coverage": 0.781,
+     "mae_log": 0.906,
+     "mae_recent_average": 1.283,
+     "mae_recent_median": 0.967
+    },
+    {
+     "group": "other video games",
+     "posts": 4418,
+     "coverage": 0.78,
+     "mae_log": 0.817,
+     "mae_recent_average": 1.11,
+     "mae_recent_median": 0.887
+    },
+    {
+     "group": "personal finance",
+     "posts": 576,
+     "coverage": 0.773,
+     "mae_log": 0.611,
+     "mae_recent_average": 0.727,
+     "mae_recent_median": 0.634
+    },
+    {
+     "group": "pets",
+     "posts": 1090,
+     "coverage": 0.798,
+     "mae_log": 0.89,
+     "mae_recent_average": 1.38,
+     "mae_recent_median": 0.971
+    },
+    {
+     "group": "running and cycling",
+     "posts": 381,
+     "coverage": 0.74,
+     "mae_log": 0.761,
+     "mae_recent_average": 1.12,
+     "mae_recent_median": 0.787
+    },
+    {
+     "group": "skincare",
+     "posts": 285,
+     "coverage": 0.804,
+     "mae_log": 0.757,
+     "mae_recent_average": 1.301,
+     "mae_recent_median": 0.798
+    },
+    {
+     "group": "smartphones",
+     "posts": 1461,
+     "coverage": 0.794,
+     "mae_log": 1.022,
+     "mae_recent_average": 1.474,
+     "mae_recent_median": 1.086
+    },
+    {
+     "group": "sneakers",
+     "posts": 219,
+     "coverage": 0.753,
+     "mae_log": 0.9,
+     "mae_recent_average": 1.262,
+     "mae_recent_median": 1.059
+    },
+    {
+     "group": "sports games",
+     "posts": 523,
+     "coverage": 0.734,
+     "mae_log": 0.93,
+     "mae_recent_average": 1.104,
+     "mae_recent_median": 0.995
+    },
+    {
+     "group": "street food and tasting",
+     "posts": 677,
+     "coverage": 0.796,
+     "mae_log": 0.731,
+     "mae_recent_average": 1.038,
+     "mae_recent_median": 0.786
+    },
+    {
+     "group": "study and exams",
+     "posts": 712,
+     "coverage": 0.785,
+     "mae_log": 0.826,
+     "mae_recent_average": 1.109,
+     "mae_recent_median": 0.856
+    },
+    {
+     "group": "tools and woodwork",
+     "posts": 412,
+     "coverage": 0.789,
+     "mae_log": 0.756,
+     "mae_recent_average": 1.217,
+     "mae_recent_median": 0.811
+    },
+    {
+     "group": "toys",
+     "posts": 1234,
+     "coverage": 0.724,
+     "mae_log": 1.047,
+     "mae_recent_average": 1.515,
+     "mae_recent_median": 1.143
+    },
+    {
+     "group": "travel",
+     "posts": 1261,
+     "coverage": 0.791,
+     "mae_log": 0.77,
+     "mae_recent_average": 1.15,
+     "mae_recent_median": 0.842
+    },
+    {
+     "group": "yoga and wellness",
+     "posts": 377,
+     "coverage": 0.753,
+     "mae_log": 0.806,
+     "mae_recent_average": 1.103,
+     "mae_recent_median": 0.85
+    }
+   ]
+  }
+ },
+ "plan": {
+  "topics": 45,
+  "pool": 6470,
+  "scenarios": {
+   "base prices": {
+    "briefs": 135,
+    "typical_views_vs_most_followed": 3.16,
+    "ci": [
+     2.74,
+     4.31
+    ],
+    "wins": 0.985,
+    "typical_views_vs_recent_average_planner": 1.03,
+    "ci_recent_average": [
+     1.01,
+     1.06
+    ],
+    "wins_recent_average": 0.615,
+    "real_total_inside_plan_range": 0.837,
+    "real_total_below_range": 0.081,
+    "spent": 1100259,
+    "spent_most_followed": 1189962
+   },
+   "half price": {
+    "briefs": 135,
+    "typical_views_vs_most_followed": 2.32,
+    "ci": [
+     1.89,
+     3.29
+    ],
+    "wins": 0.97,
+    "typical_views_vs_recent_average_planner": 1.03,
+    "ci_recent_average": [
+     1.01,
+     1.06
+    ],
+    "wins_recent_average": 0.652,
+    "real_total_inside_plan_range": 0.837,
+    "real_total_below_range": 0.096,
+    "spent": 912629,
+    "spent_most_followed": 1057814
+   },
+   "double price": {
+    "briefs": 135,
+    "typical_views_vs_most_followed": 4.97,
+    "ci": [
+     4.07,
+     6.61
+    ],
+    "wins": 0.985,
+    "typical_views_vs_recent_average_planner": 1.02,
+    "ci_recent_average": [
+     0.99,
+     1.06
+    ],
+    "wins_recent_average": 0.57,
+    "real_total_inside_plan_range": 0.8,
+    "real_total_below_range": 0.081,
+    "spent": 1197851,
+    "spent_most_followed": 1245592
+   },
+   "big creators cheaper": {
+    "briefs": 135,
+    "typical_views_vs_most_followed": 2.17,
+    "ci": [
+     1.82,
+     2.9
+    ],
+    "wins": 0.963,
+    "typical_views_vs_recent_average_planner": 1.02,
+    "ci_recent_average": [
+     1.0,
+     1.06
+    ],
+    "wins_recent_average": 0.63,
+    "real_total_inside_plan_range": 0.844,
+    "real_total_below_range": 0.096,
+    "spent": 935037,
+    "spent_most_followed": 1055000
+   },
+   "big creators dearer": {
+    "briefs": 135,
+    "typical_views_vs_most_followed": 4.84,
+    "ci": [
+     3.98,
+     6.58
+    ],
+    "wins": 0.993,
+    "typical_views_vs_recent_average_planner": 1.04,
+    "ci_recent_average": [
+     1.01,
+     1.09
+    ],
+    "wins_recent_average": 0.652,
+    "real_total_inside_plan_range": 0.837,
+    "real_total_below_range": 0.067,
+    "spent": 1145444,
+    "spent_most_followed": 1242333
+   }
+  },
+  "strict": {
+   "briefs": 135,
+   "typical_views_vs_most_followed": 2.66,
+   "ci": [
+    2.15,
+    3.55
+   ],
+   "wins": 0.919,
+   "typical_views_vs_recent_average_planner": 0.88,
+   "ci_recent_average": [
+    0.71,
+    1.0
+   ],
+   "wins_recent_average": 0.378,
+   "real_total_inside_plan_range": 0.859,
+   "real_total_below_range": 0.089,
+   "spent": 1124481,
+   "spent_most_followed": 1190111
+  }
+ },
+ "trend": {
+  "used": true,
+  "topics": 44,
+  "mae": 0.04919341459222529,
+  "mae_no_change": 0.04797237525957916,
+  "direction_right": 0.5454545454545454,
+  "earlier_checks": 5,
+  "earlier_wins": 4,
+  "earlier_mae": 0.04301258700990197,
+  "earlier_no_change": 0.04597640242058325
+ },
+ "sample": {
+  "creators": 20365,
+  "of": 136470,
+  "category": {
+   "Music": [
+    18.2,
+    17.8
+   ],
+   "Entertainment": [
+    16.7,
+    16.8
+   ],
+   "Gaming": [
+    14.9,
+    14.8
+   ],
+   "People & Blogs": [
+    13.2,
+    13.5
+   ],
+   "Howto & Style": [
+    8.7,
+    8.7
+   ],
+   "Education": [
+    5.9,
+    5.7
+   ],
+   "Film and Animation": [
+    5.0,
+    5.0
+   ],
+   "Sports": [
+    3.8,
+    3.8
+   ],
+   "Science & Technology": [
+    3.7,
+    3.6
+   ],
+   "Comedy": [
+    2.6,
+    2.8
+   ],
+   "Autos & Vehicles": [
+    2.5,
+    2.7
+   ],
+   "News & Politics": [
+    1.7,
+    1.7
+   ],
+   "Travel & Events": [
+    1.4,
+    1.5
+   ],
+   "Pets & Animals": [
+    0.9,
+    0.9
+   ],
+   "Nonprofits & Activism": [
+    0.8,
+    0.7
+   ],
+   "None": [
+    0.0,
+    0.1
+   ]
+  },
+  "largest_gap_category": 0.4,
+  "size": {
+   "10k-50k": [
+    54.1,
+    54.1
+   ],
+   "50k-250k": [
+    30.4,
+    29.8
+   ],
+   "250k-1M": [
+    11.2,
+    11.5
+   ],
+   "1M+": [
+    4.3,
+    4.6
+   ]
+  },
+  "largest_gap_size": 0.6
+ },
+ "audit": {
+  "planted_jump_caught": {
+   "10%": 0.02,
+   "20%": 0.81,
+   "30%": 0.8133333333333334,
+   "50%": 0.83
+  },
+  "shares": {
+   "clear": 0.9439707673568819,
+   "check": 0.047669139630162775,
+   "hold": 0.008360093012955375
+  }
+ }
+}

@@ -1,0 +1,7 @@
+numpy
+polars
+pyarrow
+lightgbm
+scikit-learn
+pytest
+orjson
